@@ -1,9 +1,44 @@
 """
-PyQt6 Librosa Audio Analyzer – Local Real-Time Version
-Purpose: Open an audio file, play, pause, and stop playback, analyze audio in background threads, display local real-time Waveform, FFT Spectrum, Mel Spectrogram, MFCC, Chroma, Spectral Contrast, Feature Curves, and Pitch around the current playback position, and automatically save complete analysis results to `Documents/audio_analysis_outputs`.
-Thread Architecture: `BasicAnalysisWorker` loads the audio, computes the SHA-256 file hash, reads metadata, and extracts lightweight global features. `LocalFeatureWorker` computes real-time local features around the current playback position, avoiding the need to continuously render full-song feature matrices in the GUI. `SaveWorker` generates and saves the complete analysis outputs, including TXT, JSON, NPZ, and PNG files, preventing export and full reanalysis from blocking the user interface.
-Audio Concepts: Waveform represents the signal amplitude in the time domain. FFT Spectrum shows the distribution of frequency components within the current analysis window. Mel Spectrogram uses the perceptually motivated Mel frequency scale to visualize how spectral energy evolves over time and across frequency bands, but it is not a musical score. MFCC (Mel-Frequency Cepstral Coefficients) describes the Mel spectral envelope and timbral characteristics of a signal, and is widely used in speech recognition, music information retrieval, audio classification, speaker recognition, and similarity analysis; it does not directly represent lyrics, emotion, or absolute pitch. Chroma projects spectral energy onto the 12 pitch classes and is useful for analyzing harmonic content, chord progression, and key tendencies. Spectral Contrast measures the difference between spectral peaks and valleys across frequency bands and provides information about spectral texture and timbral richness. RMS (Root Mean Square) is a short-time energy descriptor commonly used as an approximation of signal loudness. Zero Crossing Rate measures how frequently the waveform crosses the zero-amplitude axis and is useful for characterizing noisy, percussive, or high-frequency signals. Spectral Centroid is commonly interpreted as a descriptor of perceived spectral brightness. Spectral Bandwidth measures the spread of spectral energy around the centroid. Spectral Rolloff estimates the frequency below which a specified percentage of the total spectral energy is contained. YIN Pitch estimates the fundamental frequency and may become unstable for polyphonic, noisy, or highly complex audio. Tempo and Beat are estimated rhythmic descriptors and should be interpreted as approximations rather than absolute ground truth.
-Dependencies: `pip install PyQt6 librosa soundfile numpy matplotlib`
+Orange Audio Enhancer GUI V2 - PyQt6 + librosa + scipy + noisereduce
+Features:
+This is an independent GUI tool for audio noise reduction, tone/clarity enhancement.
+After opening an audio file, the program automatically creates an output file name next to the original file:
+OriginalFileName_YYYYMMDD_HHMMSS_modified.wav
+When you click Start Processing, the audio is processed and saved in a separate worker thread, so the interface will not block.
+Threads:
+GUI main thread:
+Handles the PyQt6 interface, buttons, parameters, playback preview, and log display.
+AudioProcessWorker worker thread:
+Handles audio reading, noise reduction, filtering, EQ, compression, pitch shifting, time stretching, and saving as WAV.
+This avoids the GUI freezing during heavy audio processing.
+Basic audio knowledge:
+Spectral-gate noise reduction:
+Estimates noise from the spectrum and attenuates frequency components that are likely to be noise. If the strength is too high, it can introduce watery, metallic, or mechanical artifacts.
+High-pass filtering:
+Reduces low-frequency rumble, wind noise, and vibration noise. Human voice is often around 60–100 Hz; setting it too high can make the sound thin.
+Low-pass filtering:
+Reduces high-frequency hiss and harsh noise. If set too low, music may sound darker and more muffled.
+Notch filtering:
+Precisely attenuates hums at fixed frequencies such as 50 Hz / 60 Hz (or other specific tones).
+De-mudding:
+Usually attenuates low-mid frequencies around 200–500 Hz, making the sound less “muddy.”
+Presence (clarity):
+A moderate boost in the 2–6 kHz range can increase the presence of vocals and instruments; too much can sound harsh.
+Air (airiness):
+A moderate boost above 8 kHz adds brightness; too much can amplify the noise floor.
+De-esser:
+Reduces harsh “s” and “t” sounds around 5–9 kHz. It’s not a professional dynamic de-esser—just a simplified EQ treatment.
+Pitch shift:
+Shifts the overall pitch in semitones; it is not the same as professional Auto-Tune’s note-by-note correction.
+Time stretch:
+Changes speed while trying to preserve pitch; extreme settings can create a phasey or mechanical feel.
+“Blurred audio repair”:
+This tool cannot restore details that weren’t present in the recording. It only makes existing frequency content clearer using traditional DSP such as de-mudding, Presence, Air, compression, etc.
+Installation:
+pip install PyQt6 librosa soundfile numpy scipy noisereduce
+Theme:
+An orange-red theme is used. All stylesheet colors are #RRGG00 (meaning the blue channel is 0).
+The Windows native file explorer is drawn by the system, so its colors are not fully controlled by Qt.
 """
 
 import hashlib
