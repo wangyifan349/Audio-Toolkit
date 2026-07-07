@@ -1,9 +1,14 @@
 """
-PyQt6 Librosa Audio Analyzer - local realtime version.
-: , //, ,  WaveformFFT SpectrumMelMFCCChromaSpectral ContrastFeature CurvesPitch,  Documents/audio_analysis_outputs
-: BasicAnalysisWorker  SHA256; LocalFeatureWorker ,  UI; SaveWorker TXT/JSON/NPZ/PNG ,
-: Waveform ; FFT Spectrum ; Mel Spectrogram , , ; MFCC  Mel /, , ; Chroma  12 , /; Spectral Contrast , ; RMS ; Zero Crossing Rate , /; Spectral Centroid ; Bandwidth ; Rolloff ; YIN Pitch , ; Tempo/Beat ,
-: pip install PyQt6 librosa soundfile numpy matplotlib
+PyQt6 Librosa Audio Analyzer - Local Real-Time Version
+This tool is designed for audio playback, real-time audio inspection, feature visualization, and automatic analysis export. It helps users understand the structure of an audio file by showing both time-domain and frequency-domain information while the audio is playing.
+The tool can open an audio file, play, pause, and stop playback, and display local real-time analysis views around the current playback position. Instead of only showing one large full-file image, it focuses on the current playback area, making it easier to observe how the sound changes moment by moment.
+It provides several visual analysis views, including Waveform, FFT Spectrum, Mel Spectrogram, MFCC, Chroma, Spectral Contrast, Feature Curves, and Pitch. These views can help users inspect loudness changes, frequency distribution, timbre characteristics, harmonic content, spectral texture, rhythm-related features, and pitch tendencies.
+The Waveform view shows the signal amplitude over time and is useful for observing silence, peaks, fades, clipping-like shapes, and general audio structure. The FFT Spectrum view shows the strength of different frequency components in the current audio window, which helps identify bass, midrange, treble, hiss, rumble, or dominant frequency areas.
+The Mel Spectrogram view shows how spectral energy changes over time using a perceptual frequency scale. It is useful for understanding the distribution of low, middle, and high-frequency energy. The MFCC view summarizes the broad spectral envelope of the sound and is useful for observing timbre-related characteristics. The Chroma view maps sound energy to the 12 musical pitch classes and is useful for rough harmonic or key-tendency observation.
+The Spectral Contrast view shows differences between spectral peaks and valleys across frequency bands, which can help describe audio texture and separation. The Feature Curves view combines several common audio descriptors, such as energy, brightness, bandwidth, rolloff, flatness, and onset strength. The Pitch view estimates the fundamental frequency trend and is useful for inspecting voice or melodic material.
+The tool is useful for music analysis, speech inspection, audio feature learning, sound comparison, dataset checking, basic music information retrieval experiments, and general audio visualization. It can help users quickly understand what is happening inside an audio file instead of relying only on listening.
+The tool automatically saves complete analysis results, including human-readable reports, structured data, numerical arrays, and image files. This makes it useful not only as a visual desktop tool, but also as a lightweight audio analysis exporter for later review, documentation, or further experimentation.
+
 """
 import hashlib
 import json
