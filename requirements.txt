@@ -5,3 +5,11 @@ numpy
 scipy
 matplotlib
 noisereduce
+scikit-learn
+# https://github.com/scikit-learn/scikit-learn
+pandas
+# GitHub：https://github.com/pandas-dev/pandas
+# https://github.com/matplotlib/matplotlib
+# https://github.com/YannickJadoul/Parselmouth
+# https://github.com/audeering/opensmile
+# https://github.com/librosa/librosa
