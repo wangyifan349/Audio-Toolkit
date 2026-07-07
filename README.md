@@ -86,6 +86,12 @@ Install dependencies with `pip install -r requirements.txt`. Run the analyzer wi
 
 These tools are practical desktop utilities, not professional mastering software. Results depend heavily on the original recording quality. Denoising can introduce artifacts, EQ can make audio harsh if overused, pitch shifting and time stretching can create digital artifacts, and no traditional DSP chain can perfectly recover information that was never recorded.
 
+## 📜 License
+
+This project is licensed under **GNU GPLv3-only**. Both `audio_analysis_tool_final.py` and `orange_audio_enhancer_gui_v2.py` are released under the **GPL-3.0-only** license. You may use, study, modify, and redistribute the code under GPLv3 terms, but redistributed modified versions must remain under the same license.
+
+**SPDX License Identifier:** `GPL-3.0-only`
+
 ## Dependencies and open-source credits 🙏
 
 This project uses excellent open-source Python tools and audio libraries. Thanks to the open-source community for making local audio analysis and DSP experimentation accessible.
