@@ -1,50 +1,9 @@
 """
-Orange Audio Enhancer GUI V2 - PyQt6 + librosa + scipy + noisereduce
-
-:
-     GUI
-    :
-        _YYYYMMDD_HHMMSS_modified.wav
-     Start Processing
-
-:
-    GUI :
-         PyQt6
-    AudioProcessWorker :
-        EQ WAV
-
-
-:
-    Spectral-gate :
-
-    High-pass :
-         60-100 Hz
-    Low-pass :
-
-    Notch :
-         50 Hz / 60 Hz
-    De-mud :
-         200-500 Hz
-    Presence :
-         2-6 kHz
-    Air :
-         8 kHz
-    De-esser:
-         5-9 kHz  EQ
-    Pitch shift:
-         Auto-Tune
-    Time stretch:
-
-    :
-        PresenceAir DSP
-
-
-:
-    pip install PyQt6 librosa soundfile numpy scipy noisereduce
-
-:
-    Qt  #RRGG00 0
-    Windows  Qt
+PyQt6 Librosa Audio Analyzer – Local Real-Time Version
+Purpose: Open an audio file, play, pause, and stop playback, analyze audio in background threads, display local real-time Waveform, FFT Spectrum, Mel Spectrogram, MFCC, Chroma, Spectral Contrast, Feature Curves, and Pitch around the current playback position, and automatically save complete analysis results to `Documents/audio_analysis_outputs`.
+Thread Architecture: `BasicAnalysisWorker` loads the audio, computes the SHA-256 file hash, reads metadata, and extracts lightweight global features. `LocalFeatureWorker` computes real-time local features around the current playback position, avoiding the need to continuously render full-song feature matrices in the GUI. `SaveWorker` generates and saves the complete analysis outputs, including TXT, JSON, NPZ, and PNG files, preventing export and full reanalysis from blocking the user interface.
+Audio Concepts: Waveform represents the signal amplitude in the time domain. FFT Spectrum shows the distribution of frequency components within the current analysis window. Mel Spectrogram uses the perceptually motivated Mel frequency scale to visualize how spectral energy evolves over time and across frequency bands, but it is not a musical score. MFCC (Mel-Frequency Cepstral Coefficients) describes the Mel spectral envelope and timbral characteristics of a signal, and is widely used in speech recognition, music information retrieval, audio classification, speaker recognition, and similarity analysis; it does not directly represent lyrics, emotion, or absolute pitch. Chroma projects spectral energy onto the 12 pitch classes and is useful for analyzing harmonic content, chord progression, and key tendencies. Spectral Contrast measures the difference between spectral peaks and valleys across frequency bands and provides information about spectral texture and timbral richness. RMS (Root Mean Square) is a short-time energy descriptor commonly used as an approximation of signal loudness. Zero Crossing Rate measures how frequently the waveform crosses the zero-amplitude axis and is useful for characterizing noisy, percussive, or high-frequency signals. Spectral Centroid is commonly interpreted as a descriptor of perceived spectral brightness. Spectral Bandwidth measures the spread of spectral energy around the centroid. Spectral Rolloff estimates the frequency below which a specified percentage of the total spectral energy is contained. YIN Pitch estimates the fundamental frequency and may become unstable for polyphonic, noisy, or highly complex audio. Tempo and Beat are estimated rhythmic descriptors and should be interpreted as approximations rather than absolute ground truth.
+Dependencies: `pip install PyQt6 librosa soundfile numpy matplotlib`
 """
 
 import hashlib
