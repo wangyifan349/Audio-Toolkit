@@ -1,0 +1,1 @@
+A PyQt6 desktop toolkit for audio analysis, visualization, denoising, and DSP-based clarity enhancement.
